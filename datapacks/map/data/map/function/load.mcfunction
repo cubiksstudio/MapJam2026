@@ -1,0 +1,27 @@
+# Команды
+team add hunter
+team modify hunter color red
+team modify hunter prefix "☠ "
+team modify hunter nametagVisibility never
+team modify hunter collisionRule never
+
+team add hider
+team modify hider color aqua
+team modify hider prefix "☺ "
+team modify hider nametagVisibility hideForOtherTeams
+team modify hider collisionRule never
+
+team add lobby
+team modify lobby color white
+team modify lobby prefix "♠ "
+team modify lobby nametagVisibility hideForOtherTeams
+team modify lobby collisionRule never
+
+team add dead
+team modify dead color gray
+team modify dead prefix "♤ "
+team modify dead nametagVisibility hideForOtherTeams
+team modify dead collisionRule never
+
+# Скорборды
+scoreboard objectives add main dummy "Main"
