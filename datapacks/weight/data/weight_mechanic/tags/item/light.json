@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:dirt",
+    "minecraft:cobblestone",
+    "minecraft:oak_log",
+    "minecraft:apple",
+    "minecraft:wheat",
+    "minecraft:sand",
+    "minecraft:gravel",
+    "minecraft:stone"
+  ]
+}
