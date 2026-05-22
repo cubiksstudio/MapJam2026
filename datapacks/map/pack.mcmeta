@@ -1,0 +1,10 @@
+{
+  "pack": {
+    "description": "Datapack for map for MapJam 2026",
+    "min_format": [
+      101,
+      1
+    ],
+    "max_format": 101
+  }
+}
