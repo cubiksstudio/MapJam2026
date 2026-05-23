@@ -6,7 +6,9 @@ execute if score *gameState main matches 2 run scoreboard players set *time main
 scoreboard players operation *time main -= *temp main
 scoreboard players operation *timeM main = *time main
 scoreboard players operation *timeM main /= *60 main
-scoreboard players operation *timeS main %= *60 main
+scoreboard players operation *timeS1 main %= *60 main
+scoreboard players operation *timeS1 main /= *10 main
+scoreboard players operation *timeS2 main %= *10 main
 
-execute if score *gameState main matches 1 run title @a actionbar [{score:{name:"*timeS",objective:"main"},color:white}]
-execute if score *gameState main matches 2 run title @a actionbar [{score:{name:"*timeM",objective:"main"},color:white},":",{score:{name:"*timeS",objective:"main"},color:white}," | ",{storage:"actionbar",nbt:"weight",interpret:true}," | ",{score:{name:"*trash",objective:"main"}},"/",{score:{name:"*trashMax",objective:"main"}}]
+execute if score *gameState main matches 1 run title @a actionbar [{score:{name:"*timeS1",objective:"main"},color:white},{score:{name:"*timeS2",objective:"main"},color:white}]
+execute if score *gameState main matches 2 run title @a actionbar [{score:{name:"*timeM",objective:"main"},color:white},":",{score:{name:"*timeS1",objective:"main"},color:white},{score:{name:"*timeS2",objective:"main"},color:white}," | ",{storage:"actionbar",nbt:"weight",interpret:true}," | ",{score:{name:"*trash",objective:"main"}},"/",{score:{name:"*trashMax",objective:"main"}}]
