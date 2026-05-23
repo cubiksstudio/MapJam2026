@@ -7,5 +7,6 @@ execute as @n[type=interaction,tag=butMap1,distance=..10] on target unless entit
 execute as @n[type=interaction,tag=butMap2,distance=..10] on target unless entity @s[tag=voted] run scoreboard players add map2 vote 1
 execute as @n[type=interaction,tag=butMap3,distance=..10] on target unless entity @s[tag=voted] run scoreboard players add map3 vote 1
 execute as @n[type=interaction,tag=mapAll,distance=..10] on target run tag @s add voted
+execute as @n[type=interaction,tag=dispenser,distance=..10] if data entity @s interaction run function map:trash/dispenser with entity @s data
 
 execute as @e[type=interaction,distance=..10] run data remove entity @s interaction

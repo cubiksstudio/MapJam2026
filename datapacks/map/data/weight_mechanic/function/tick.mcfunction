@@ -40,7 +40,8 @@ execute as @a[scores={weight_total=80..}] run effect give @s minecraft:mining_fa
 
 
 # Ячейка 1 (0–19)
-execute as @a[scores={weight_total=0..3}] run data modify storage actionbar weight set value [{"text":"▁░░░░","color":"gray","bold":true}]
+execute as @a[scores={weight_total=0}] run data modify storage actionbar weight set value [{"text":"░░░░░","color":"gray","bold":true}]
+execute as @a[scores={weight_total=1..3}] run data modify storage actionbar weight set value [{"text":"▁░░░░","color":"gray","bold":true}]
 execute as @a[scores={weight_total=4..7}] run data modify storage actionbar weight set value [{"text":"▃░░░░","color":"gray","bold":true}]
 execute as @a[scores={weight_total=8..11}] run data modify storage actionbar weight set value [{"text":"▅░░░░","color":"gray","bold":true}]
 execute as @a[scores={weight_total=12..15}] run data modify storage actionbar weight set value [{"text":"▇░░░░","color":"gray","bold":true}]

@@ -1,0 +1,1 @@
+$rotate @n[type=item_display,distance=..0.1] $(rot) 0

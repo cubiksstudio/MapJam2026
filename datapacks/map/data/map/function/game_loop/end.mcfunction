@@ -11,6 +11,6 @@ execute if score *gameEnd main matches 4 run tellraw @a [{color:dark_purple,bold
 execute if score *gameEnd main matches 5 run tellraw @a [{color:dark_purple,bold:true,text:"Time's up! "},{color:green,bold:true,text:"Survivers won! Someone escaped."}]
 
 
-
+execute at @e[type=minecraft:interaction,tag=dispenser] run function map:dispansers/remove_dispenser
 
 scoreboard players set *gameEnd main 0

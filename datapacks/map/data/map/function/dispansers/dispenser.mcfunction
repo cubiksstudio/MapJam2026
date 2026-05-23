@@ -1,0 +1,2 @@
+$execute on target if items entity @s weapon.mainhand $(item) run scoreboard players add *trash main 1
+$execute on target if items entity @s weapon.mainhand $(item) run item replace entity @s weapon.mainhand with air
