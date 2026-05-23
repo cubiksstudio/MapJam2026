@@ -1,2 +1,2 @@
-$function map:item/summon {item:$(id)}
+$function map:item/summon {item:"$(id)"}
 kill @s

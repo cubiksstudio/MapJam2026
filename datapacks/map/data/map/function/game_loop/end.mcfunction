@@ -1,6 +1,6 @@
 scoreboard players set *gameState main 0
 team join lobby @a
-tp @a 15 -59 15
+tp @a 69.5 -34.0 -14.5 180 0
 
 # текст
 tellraw @a {color:white,bold:true,text:"Game end!"}

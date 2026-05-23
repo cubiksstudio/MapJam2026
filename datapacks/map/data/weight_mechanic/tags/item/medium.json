@@ -11,6 +11,7 @@
     "minecraft:iron_ore",
     "minecraft:gold_ore",
     "minecraft:copper_ore",
-    "minecraft:coal_ore"
+    "minecraft:coal_ore",
+    "minecraft:glass"
   ]
 }

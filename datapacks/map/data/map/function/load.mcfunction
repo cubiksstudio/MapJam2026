@@ -27,6 +27,7 @@ team modify dead collisionRule never
 scoreboard objectives add main dummy "Main"
 scoreboard objectives add gameId dummy "Game ID"
 scoreboard objectives add vote dummy "Vote"
+scoreboard objectives add dead deathCount "Dead check"
 
 scoreboard players set *gameState main 0
 scoreboard players set *main gameId 0
@@ -36,3 +37,6 @@ scoreboard players set *trashMax main 30
 # Таймеры
 stopwatch create timer
 stopwatch create vote
+
+
+#tp @a 69.5 -34.0 -14.5 180 0

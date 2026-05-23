@@ -42,7 +42,7 @@ execute unless entity @a[tag=!voted] if score *gameState main matches 1 run func
 #--------- 
 
 
-execute if score *trash main = *trashMax main run function map:game_loop/exit_open
+execute if score *trash main = *trashMax main if score *exitGateopenBlock main matches 0 run function map:game_loop/exit_open
 execute at @e[type=marker,tag=exit] as @a[team=hider,distance=..2.1] run function map:game_loop/escaping
 
 
@@ -50,7 +50,7 @@ execute at @e[type=marker,tag=exit] as @a[team=hider,distance=..2.1] run functio
 # Другое
 #--------- 
 
-execute as @e[type=item,nbt={OnGround:true}] at @s run function map:item/replace_real with entity @s Item
+execute as @e[type=item,nbt={OnGround:1b}] at @s run function map:item/replace_real with entity @s Item
 
 title @a title ""
 
@@ -58,8 +58,8 @@ execute as @a[team=hunter] run attribute @s minecraft:water_movement_efficiency 
 execute as @a[team=!hunter] run attribute @s minecraft:water_movement_efficiency base set 0.3
 execute as @a[team=hunter] run attribute @s minecraft:attack_damage base set 4
 execute as @a[team=!hunter] run attribute @s minecraft:attack_damage base set 0
-execute as @a[team=hunter] run attribute @s minecraft:movement_speed base set 0.1
-execute as @a[team=!hunter] run attribute @s minecraft:movement_speed base set 0.112
+execute as @a[team=hunter] run attribute @s minecraft:movement_speed base set 0.112
+execute as @a[team=!hunter] run attribute @s minecraft:movement_speed base set 0.1
 execute as @a[team=hunter] run attribute @s minecraft:scale base set 1.25
 execute as @a[team=!hunter] run attribute @s minecraft:scale base set 1
 execute as @a[team=hunter] run attribute @s minecraft:sneaking_speed base set 1
@@ -67,5 +67,8 @@ execute as @a[team=!hunter] run attribute @s minecraft:sneaking_speed base set 0
 
 execute as @e[tag=spin] at @s run rotate @s ~3 ~
 effect give @a minecraft:saturation infinite 1 true
+effect give @a[team=!hunter] minecraft:instant_health 1 10
 
 function map:util/actionbar
+execute if score *gameState main matches 2 run function weight_mechanic:tick
+execute as @a[scores={dead=1..}] run function map:util/dead

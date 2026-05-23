@@ -1,0 +1,2 @@
+$execute on target if entity @s[team=!hunter] run give @s $(item)[max_stack_size=1,tooltip_display={hide_tooltip:true},item_name=""] 1
+execute at @s on target if entity @s[team=!hunter] run function map:item/remove
