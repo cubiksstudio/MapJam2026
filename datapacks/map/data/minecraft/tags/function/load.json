@@ -1,3 +1,7 @@
 {
-    "values": ["map:load"]
+    "values": [
+        "map:load",
+        "weight_mechanic:load",
+        "receiver:load"
+]
 }

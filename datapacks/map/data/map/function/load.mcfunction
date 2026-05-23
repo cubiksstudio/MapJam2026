@@ -26,9 +26,11 @@ team modify dead collisionRule never
 # Скорборды
 scoreboard objectives add main dummy "Main"
 scoreboard objectives add gameId dummy "Game ID"
+scoreboard objectives add vote dummy "Vote"
 
 scoreboard players set *gameState main 0
 scoreboard players set *main gameId 0
 
 # Таймеры
 stopwatch create timer
+stopwatch create vote

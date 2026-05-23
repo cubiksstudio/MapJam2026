@@ -27,21 +27,34 @@ execute as @a[scores={weight_total=..499}] run effect clear @s minecraft:mining_
 execute as @a[scores={weight_total=..499}] run effect clear @s minecraft:jump_boost
 
 # Применяем штрафы за перевес в зависимости от стадий
-# Стадия 1: Небольшой перевес (от 500 до 799). Дает небольшое замедление (Замедление I)
-execute as @a[scores={weight_total=500..799}] run effect give @s minecraft:slowness 2 0 true
+# Стадия 1: Небольшой перевес (от 50 до 65). Дает небольшое замедление (Замедление I)
+execute as @a[scores={weight_total=50..65}] run effect give @s minecraft:slowness 1 0 true
 
-# Стадия 2: Сильный перевес (от 800 до 1199). Дает сильное замедление и усталость (Замедление II и Усталость I)
-execute as @a[scores={weight_total=800..1199}] run effect give @s minecraft:slowness 2 1 true
-execute as @a[scores={weight_total=800..1199}] run effect give @s minecraft:mining_fatigue 2 0 true
+# Стадия 2: Сильный перевес (от 65 до 80). Дает сильное замедление и усталость (Замедление II и Усталость I)
+execute as @a[scores={weight_total=65..80}] run effect give @s minecraft:slowness 1 1 true
+execute as @a[scores={weight_total=65..80}] run effect give @s minecraft:mining_fatigue 1 0 true
 
 # Стадия 3: Критический перевес (1200 и больше). Максимальное замедление, усталость и невозможность прыгать
-execute as @a[scores={weight_total=1200..}] run effect give @s minecraft:slowness 2 2 true
-execute as @a[scores={weight_total=1200..}] run effect give @s minecraft:mining_fatigue 2 1 true
+execute as @a[scores={weight_total=80..}] run effect give @s minecraft:slowness 1 2 true
+execute as @a[scores={weight_total=80..}] run effect give @s minecraft:mining_fatigue 1 1 true
 # Отключаем возможность прыгать, выдавая эффект Прыгучести очень высокого уровня (200), что ломает механику прыжка в Minecraft
-execute as @a[scores={weight_total=1200..}] run effect give @s minecraft:jump_boost 2 200 true
+# execute as @a[scores={weight_total=1200..}] run effect give @s minecraft:jump_boost 1 200 true
 
 # Визуализация веса над панелью быстрого доступа (Actionbar)
 # Если вес в норме (до 499), отображается обычным серым и белым цветом
-execute as @a[scores={weight_total=..499}] run title @s actionbar [{"text":"⚖ Вес: ","color":"gray"},{"score":{"name":"@s","objective":"weight_total"},"color":"white"},{"text":" / 500","color":"gray"}]
+## Прогресс-бар веса (█)
+
+# Корректный прогресс-бар веса (█) — 10 сегментов, каждый по 50 веса (0-500)
+# Отрисовка белого прогресс-бара (до 499)
+execute as @a[scores={weight_total=0..49}] run title @s actionbar [{"text":"█","color":"white","bold":true},{"text":" / 10","color":"gray"}]
+execute as @a[scores={weight_total=50..99}] run title @s actionbar [{"text":"██","color":"white","bold":true},{"text":" / 10","color":"gray"}]
+execute as @a[scores={weight_total=100..149}] run title @s actionbar [{"text":"███","color":"white","bold":true},{"text":" / 10","color":"gray"}]
+execute as @a[scores={weight_total=150..199}] run title @s actionbar [{"text":"████","color":"white","bold":true},{"text":" / 10","color":"gray"}]
+execute as @a[scores={weight_total=200..249}] run title @s actionbar [{"text":"█████","color":"white","bold":true},{"text":" / 10","color":"gray"}]
+execute as @a[scores={weight_total=250..299}] run title @s actionbar [{"text":"██████","color":"white","bold":true},{"text":" / 10","color":"gray"}]
+execute as @a[scores={weight_total=300..349}] run title @s actionbar [{"text":"███████","color":"white","bold":true},{"text":" / 10","color":"gray"}]
+execute as @a[scores={weight_total=350..399}] run title @s actionbar [{"text":"████████","color":"white","bold":true},{"text":" / 10","color":"gray"}]
+execute as @a[scores={weight_total=400..449}] run title @s actionbar [{"text":"█████████","color":"white","bold":true},{"text":" / 10","color":"gray"}]
+execute as @a[scores={weight_total=450..499}] run title @s actionbar [{"text":"██████████","color":"white","bold":true},{"text":" / 10","color":"gray"}]
 # Если есть перевес (500 и выше), надпись становится красной, сигнализируя об опасности
-execute as @a[scores={weight_total=500..}] run title @s actionbar [{"text":"⚖ Вес: ","color":"red"},{"score":{"name":"@s","objective":"weight_total"},"color":"red"},{"text":" / 500","color":"red"}]
+execute as @a[scores={weight_total=500..}] run title @s actionbar [{"text":"██████████","color":"red","bold":true},{"text":" / 10","color":"red"}]

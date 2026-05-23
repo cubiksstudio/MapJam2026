@@ -1,3 +1,6 @@
 {
-    "values": ["map:tick"]
+    "values": [
+        "map:tick",
+        "weight_mechanic:tick"
+    ]
 }
