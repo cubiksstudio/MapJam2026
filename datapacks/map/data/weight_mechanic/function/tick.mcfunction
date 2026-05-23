@@ -37,24 +37,42 @@ execute as @a[scores={weight_total=65..80}] run effect give @s minecraft:mining_
 # Стадия 3: Критический перевес (1200 и больше). Максимальное замедление, усталость и невозможность прыгать
 execute as @a[scores={weight_total=80..}] run effect give @s minecraft:slowness 1 2 true
 execute as @a[scores={weight_total=80..}] run effect give @s minecraft:mining_fatigue 1 1 true
-# Отключаем возможность прыгать, выдавая эффект Прыгучести очень высокого уровня (200), что ломает механику прыжка в Minecraft
-# execute as @a[scores={weight_total=1200..}] run effect give @s minecraft:jump_boost 1 200 true
 
-# Визуализация веса над панелью быстрого доступа (Actionbar)
-# Если вес в норме (до 499), отображается обычным серым и белым цветом
-## Прогресс-бар веса (█)
 
-# Корректный прогресс-бар веса (█) — 10 сегментов, каждый по 50 веса (0-500)
-# Отрисовка белого прогресс-бара (до 499)
-execute as @a[scores={weight_total=0..49}] run title @s actionbar [{"text":"█","color":"white","bold":true},{"text":" / 10","color":"gray"}]
-execute as @a[scores={weight_total=50..99}] run title @s actionbar [{"text":"██","color":"white","bold":true},{"text":" / 10","color":"gray"}]
-execute as @a[scores={weight_total=100..149}] run title @s actionbar [{"text":"███","color":"white","bold":true},{"text":" / 10","color":"gray"}]
-execute as @a[scores={weight_total=150..199}] run title @s actionbar [{"text":"████","color":"white","bold":true},{"text":" / 10","color":"gray"}]
-execute as @a[scores={weight_total=200..249}] run title @s actionbar [{"text":"█████","color":"white","bold":true},{"text":" / 10","color":"gray"}]
-execute as @a[scores={weight_total=250..299}] run title @s actionbar [{"text":"██████","color":"white","bold":true},{"text":" / 10","color":"gray"}]
-execute as @a[scores={weight_total=300..349}] run title @s actionbar [{"text":"███████","color":"white","bold":true},{"text":" / 10","color":"gray"}]
-execute as @a[scores={weight_total=350..399}] run title @s actionbar [{"text":"████████","color":"white","bold":true},{"text":" / 10","color":"gray"}]
-execute as @a[scores={weight_total=400..449}] run title @s actionbar [{"text":"█████████","color":"white","bold":true},{"text":" / 10","color":"gray"}]
-execute as @a[scores={weight_total=450..499}] run title @s actionbar [{"text":"██████████","color":"white","bold":true},{"text":" / 10","color":"gray"}]
-# Если есть перевес (500 и выше), надпись становится красной, сигнализируя об опасности
-execute as @a[scores={weight_total=500..}] run title @s actionbar [{"text":"██████████","color":"red","bold":true},{"text":" / 10","color":"red"}]
+# Ячейка 1 (0–19)
+execute as @a[scores={weight_total=0..3}] run data modify storage actionbar weight set value [{"text":"▁░░░░","color":"gray","bold":true}]
+execute as @a[scores={weight_total=4..7}] run data modify storage actionbar weight set value [{"text":"▃░░░░","color":"gray","bold":true}]
+execute as @a[scores={weight_total=8..11}] run data modify storage actionbar weight set value [{"text":"▅░░░░","color":"gray","bold":true}]
+execute as @a[scores={weight_total=12..15}] run data modify storage actionbar weight set value [{"text":"▇░░░░","color":"gray","bold":true}]
+execute as @a[scores={weight_total=16..19}] run data modify storage actionbar weight set value [{"text":"█░░░░","color":"gray","bold":true}]
+
+# Ячейка 2 (20–39)
+execute as @a[scores={weight_total=20..23}] run data modify storage actionbar weight set value [{"text":"█▁░░░","color":"gray","bold":true}]
+execute as @a[scores={weight_total=24..27}] run data modify storage actionbar weight set value [{"text":"█▃░░░","color":"gray","bold":true}]
+execute as @a[scores={weight_total=28..31}] run data modify storage actionbar weight set value [{"text":"█▅░░░","color":"gray","bold":true}]
+execute as @a[scores={weight_total=32..35}] run data modify storage actionbar weight set value [{"text":"█▇░░░","color":"gray","bold":true}]
+execute as @a[scores={weight_total=36..39}] run data modify storage actionbar weight set value [{"text":"██░░░","color":"gray","bold":true}]
+
+# Ячейка 3 (40–59)
+execute as @a[scores={weight_total=40..43}] run data modify storage actionbar weight set value [{"text":"██▁░░","color":"gray","bold":true}]
+execute as @a[scores={weight_total=44..47}] run data modify storage actionbar weight set value [{"text":"██▃░░","color":"gray","bold":true}]
+execute as @a[scores={weight_total=48..51}] run data modify storage actionbar weight set value [{"text":"██▅░░","color":"gray","bold":true}]
+execute as @a[scores={weight_total=52..55}] run data modify storage actionbar weight set value [{"text":"██▇░░","color":"gray","bold":true}]
+execute as @a[scores={weight_total=56..59}] run data modify storage actionbar weight set value [{"text":"███░░","color":"gray","bold":true}]
+
+# Ячейка 4 (60–79)
+execute as @a[scores={weight_total=60..63}] run data modify storage actionbar weight set value [{"text":"███▁░","color":"gray","bold":true}]
+execute as @a[scores={weight_total=64..67}] run data modify storage actionbar weight set value [{"text":"███▃░","color":"gray","bold":true}]
+execute as @a[scores={weight_total=68..71}] run data modify storage actionbar weight set value [{"text":"███▅░","color":"gray","bold":true}]
+execute as @a[scores={weight_total=72..75}] run data modify storage actionbar weight set value [{"text":"███▇░","color":"gray","bold":true}]
+execute as @a[scores={weight_total=76..79}] run data modify storage actionbar weight set value [{"text":"████░","color":"gray","bold":true}]
+
+# Ячейка 5 (80–99)
+execute as @a[scores={weight_total=80..83}] run data modify storage actionbar weight set value [{"text":"████▁","color":"gray","bold":true}]
+execute as @a[scores={weight_total=84..87}] run data modify storage actionbar weight set value [{"text":"████▃","color":"gray","bold":true}]
+execute as @a[scores={weight_total=88..91}] run data modify storage actionbar weight set value [{"text":"████▅","color":"gray","bold":true}]
+execute as @a[scores={weight_total=92..95}] run data modify storage actionbar weight set value [{"text":"████▇","color":"gray","bold":true}]
+execute as @a[scores={weight_total=96..99}] run data modify storage actionbar weight set value [{"text":"█████","color":"gray","bold":true}]
+
+# Перегруз (100+)
+execute as @a[scores={weight_total=100..}] run data modify storage actionbar weight set value [{"text":"█████","color":"red","bold":true}]

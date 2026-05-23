@@ -30,6 +30,8 @@ scoreboard objectives add vote dummy "Vote"
 
 scoreboard players set *gameState main 0
 scoreboard players set *main gameId 0
+scoreboard players set *trash main 0
+scoreboard players set *trashMax main 0
 
 # Таймеры
 stopwatch create timer
