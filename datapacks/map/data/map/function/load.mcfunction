@@ -33,6 +33,7 @@ scoreboard players set *gameState main 0
 scoreboard players set *main gameId 0
 scoreboard players set *trash main 0
 scoreboard players set *trashMax main 30
+scoreboard players set *60 main 60
 
 # Таймеры
 stopwatch create timer
