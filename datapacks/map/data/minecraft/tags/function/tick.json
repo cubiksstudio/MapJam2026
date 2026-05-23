@@ -1,6 +1,7 @@
 {
     "values": [
         "map:tick",
-        "weight_mechanic:tick"
+        "weight_mechanic:tick",
+        "blockinventory:tick"
     ]
 }
