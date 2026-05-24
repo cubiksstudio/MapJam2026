@@ -22,8 +22,8 @@ item replace entity @a armor.head with minecraft:light_gray_stained_glass_pane[t
 scoreboard players set *titleUpdate main 0
 title @a[team=hunter] subtitle {color:red,text:"Hunt all collectors and don't let them escape"}
 title @a[team=hunter] title [{text:"You are ",color:white},{text:"Entity",color:dark_red,bold:true}]
-title @a[team=hider] subtitle {color:aqua,text:"Collect all trash and escape via gate"}
-title @a[team=hider] title [{text:"You are ",color:white},{text:"Collector",color:aqua,bold:true}]
+title @a[team=hider] subtitle {color:aqua,text:"Clean required trash and escape via gate"}
+title @a[team=hider] title [{text:"You are ",color:white},{text:"Cleaner",color:aqua,bold:true}]
 scoreboard players set *camMove main 0
 attribute @s minecraft:movement_speed base set 0
 schedule function map:util/gameplay_flashbank 6s replace

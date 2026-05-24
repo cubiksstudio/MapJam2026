@@ -44,6 +44,7 @@ scoreboard objectives add cd3 dummy "Trap3cooldown"
 scoreboard objectives add cd3s dummy "Trap3cooldownShow"
 scoreboard objectives add weight_total dummy "Weight Total"
 scoreboard objectives add weight_calc dummy "Weight Calc"
+scoreboard objectives add guide dummy "Guide Progres"
 
 
 execute unless score *gameState main matches 0.. run scoreboard players set *gameState main 0

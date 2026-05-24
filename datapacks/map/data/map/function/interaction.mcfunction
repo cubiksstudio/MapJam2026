@@ -3,6 +3,7 @@ advancement revoke @s only map:interaction
 execute as @n[type=interaction,tag=butStart,distance=..10] on target run function map:game_loop/start
 execute as @n[type=interaction,tag=butAbout,distance=..10] on target run function map:util/about
 execute as @e[type=interaction,tag=butDis,distance=..10] on target run tellraw @s ["\n\n",{text:"Click me to join Cubiks server!",color:green,click_event:{action:"open_url",url:"https://discord.gg/mw8WG4vwGb"}},"\n\n"]
+execute as @n[type=interaction,tag=guide,distance=..10] on target run function map:util/guide
 
 execute as @e[type=interaction,tag=butMap1,distance=..10] on target unless entity @s[tag=voted] run scoreboard players add map1 vote 1
 execute as @e[type=interaction,tag=butMap2,distance=..10] on target unless entity @s[tag=voted] run scoreboard players add map2 vote 1

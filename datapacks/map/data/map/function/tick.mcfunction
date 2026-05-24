@@ -3,6 +3,7 @@
 # Команды и геймоды
 #---------
 
+spawnpoint @s 69 -34 -12 -180 0
 team join lobby @a[team=]
 execute as @a[tag=!prepared] run function map:util/player_prepare
 
