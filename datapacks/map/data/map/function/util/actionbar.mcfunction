@@ -6,6 +6,9 @@ execute if score *gameState main matches 2 run scoreboard players operation *tim
 scoreboard players operation *time main -= *temp main
 scoreboard players operation *timeM main = *time main
 scoreboard players operation *timeM main /= *60 main
+
+scoreboard players operation *timeS1 main = *time main
+scoreboard players operation *timeS2 main = *time main
 scoreboard players operation *timeS1 main %= *60 main
 scoreboard players operation *timeS1 main /= *10 main
 scoreboard players operation *timeS2 main %= *10 main

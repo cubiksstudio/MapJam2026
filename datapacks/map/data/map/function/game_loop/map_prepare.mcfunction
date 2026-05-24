@@ -1,17 +1,17 @@
 
-data modify storage temp item set from storage item item1
+$data modify storage temp item set value "$(item1)"
 $execute as @e[limit=1,sort=random,type=marker,tag=map$(map)dispenser] at @s run function map:dispensers/cool_spawn
 
-data modify storage temp item set from storage item item2
+$data modify storage temp item set value "$(item2)"
 $execute as @e[limit=1,sort=random,type=marker,tag=map$(map)dispenser] at @s run function map:dispensers/cool_spawn
 
-data modify storage temp item set from storage item item3
+$data modify storage temp item set value "$(item3)"
 $execute as @e[limit=1,sort=random,type=marker,tag=map$(map)dispenser] at @s run function map:dispensers/cool_spawn
 
-data modify storage temp item set from storage item item4
+$data modify storage temp item set value "$(item4)"
 $execute as @e[limit=1,sort=random,type=marker,tag=map$(map)dispenser] at @s run function map:dispensers/cool_spawn
 
-data modify storage temp item set from storage item item5
+$data modify storage temp item set value "$(item5)"
 $execute as @e[limit=1,sort=random,type=marker,tag=map$(map)dispenser] at @s run function map:dispensers/cool_spawn
 
 

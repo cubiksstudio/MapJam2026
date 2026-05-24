@@ -87,7 +87,7 @@ execute as @a[team=!lobby] run attribute @s minecraft:jump_strength base set 0
 
 execute as @e[tag=spin] at @s run rotate @s ~3 ~
 effect give @a minecraft:saturation infinite 1 true
-effect give @a[team=!hunter] minecraft:instant_health 1 10 true
+effect give @a[team=lobby] minecraft:instant_health 1 10 true
 
 execute as @a run function map:util/actionbar
 execute if score *gameState main matches 2 run function weight_mechanic:tick
