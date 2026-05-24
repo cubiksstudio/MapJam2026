@@ -3,7 +3,9 @@
 # Команды и геймоды
 #---------
 
-spawnpoint @s 69 -34 -12 -180 0
+execute positioned 0 0 0 as @a[distance=..10] run kill
+title @a times 0s 99s 0s
+spawnpoint @a 69 -34 -12 -180 0
 team join lobby @a[team=]
 execute as @a[tag=!prepared] run function map:util/player_prepare
 
@@ -52,6 +54,7 @@ scoreboard players reset @a potato
 execute if score *trash main = *trashMax main if score *exitGateopenBlock main matches 0 if score *gameState main matches 2 run function map:game_loop/exit_open
 execute at @e[type=marker,tag=exit] as @a[team=hider,distance=..2.1] run function map:game_loop/escaping
 execute at @a[team=hunter] run particle dust{scale:1,color:[0.0,0.0,0.0]} ~ ~ ~ 0.2 0 0.2 0.01 3 force
+execute at @a[team=hunter] run particle dust_color_transition{from_color:[0.5,0.0,0.0],to_color:[0.0,0.0,0.0],scale:1.2} ~ ~1 ~ 0.3 0.6 0.3 3 20 normal @a[team=!hunter]
 
 #---------
 # Stamina
@@ -79,9 +82,9 @@ execute as @a run scoreboard players operation @s staminaOld = @s stamina
 execute as @a[scores={carrot=1..}] at @s run function map:abilites/trigger
 kill @e[type=item,nbt={Item:{id:"minecraft:carrot_on_a_stick"}}]
 
-execute as @a[team=hunter] unless items entity @s container.* carrot_on_a_stick[custom_data={ability:1}] run give @s minecraft:carrot_on_a_stick[custom_data={ability:1},item_name={text:"Stiky slime",color:"#47275a"},item_model="minecraft:eye"]
+execute as @a[team=hunter] unless items entity @s container.* carrot_on_a_stick[custom_data={ability:1}] run give @s minecraft:carrot_on_a_stick[custom_data={ability:1},item_name={text:"Stiky slime",color:"#47275a"},item_model="minecraft:slime"]
 execute as @a[team=hunter] unless items entity @s container.* carrot_on_a_stick[custom_data={ability:2}] run give @s minecraft:carrot_on_a_stick[custom_data={ability:2},item_name={text:"All-seeing eye",color:"#174e49"},item_model="minecraft:eye"]
-execute as @a[team=hunter] unless items entity @s container.* carrot_on_a_stick[custom_data={ability:3}] run give @s minecraft:carrot_on_a_stick[custom_data={ability:3},item_name={text:"Graple",color:"#292a53"},item_model="minecraft:eye"]
+execute as @a[team=hunter] unless items entity @s container.* carrot_on_a_stick[custom_data={ability:3}] run give @s minecraft:carrot_on_a_stick[custom_data={ability:3},item_name={text:"Grasping tentacle",color:"#292a53"},item_model="minecraft:star"]
 
 execute as @a[nbt={SelectedItem:{id:"minecraft:carrot_on_a_stick"}}] run function map:abilites/show
 
@@ -123,8 +126,9 @@ execute as @a[team=hunter] if score @s buffed matches ..0 run attribute @s minec
 execute as @a[team=!hunter] if score @s buffed matches ..0 run attribute @s minecraft:sneaking_speed base set 0.45
 execute as @a[team=lobby] if score @s buffed matches ..0 run attribute @s minecraft:jump_strength base reset
 execute as @a[team=!lobby] if score @s buffed matches ..0 run attribute @s minecraft:jump_strength base set 0
+execute as @a run attribute @s minecraft:camera_distance base set 5.75
 
-execute as @a[scores={buffed=60..}] run effect clear @s slowness
+execute as @a[scores={buffed=40..}] run effect clear @s slowness
 execute as @a[scores={buffed=..0}] run function map:util/hit_unbuff
 scoreboard players remove @a buffed 1
 

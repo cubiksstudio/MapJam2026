@@ -1,4 +1,4 @@
-scoreboard players set @s buffed 80
+scoreboard players set @s buffed 60
 
 attribute @s movement_speed base set 0.15
 attribute @s water_movement_efficiency base set 100

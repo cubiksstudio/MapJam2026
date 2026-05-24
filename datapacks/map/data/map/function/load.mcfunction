@@ -68,5 +68,4 @@ scoreboard players set *50 weight_calc 50
 stopwatch create timer
 stopwatch create vote
 
-title @a times 0s 99s 0s
 #tp @a 69.5 -34.0 -14.5 180 0
