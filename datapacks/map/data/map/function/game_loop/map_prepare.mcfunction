@@ -20,6 +20,5 @@ $execute at @e[type=marker,limit=20,sort=random,tag=map$(map)item] run summon it
 
 $execute at @e[type=marker,limit=10,sort=random,tag=map$(map)item] run summon item ~ ~ ~ {Item:{id:"$(item5)"},Motion:[0,-10,0],PickupDelay:1000}
 
-$execute at @e[type=marker,limit=10,sort=random,tag=map$(map)item] run summon item ~ ~ ~ {Item:{id:"$(item5)"},Motion:[0,-10,0],PickupDelay:1000}
-
 $execute at @e[type=marker,limit=6,sort=random,tag=map$(map)item] run summon item ~ ~ ~ {Item:{id:"carrot"},Motion:[0,-10,0],PickupDelay:1000}
+$execute at @e[type=marker,limit=5,sort=random,tag=map$(map)item] run summon item ~ ~ ~ {Item:{id:"potato"},Motion:[0,-10,0],PickupDelay:1000}

@@ -11,7 +11,7 @@ execute if score *map main matches 1 run tp @a[team=hunter] -11.5 -34.0 -79.5 13
 execute if score *map main matches 2 run tp @a[team=hunter] -11.5 -34.0 -79.5 135 0
 execute if score *map main matches 3 run tp @a[team=hunter] -11.5 -34.0 -79.5 135 0
 
-execute if score *map main matches 1 run tp @a[team=hider] -150.11 -25.91 -152.00
+execute if score *map main matches 1 as @a[team=hider] run tp @s @e[type=marker,limit=1,sort=random,tag=map1spawn]
 execute if score *map main matches 2 run tp @a[team=hider] -150.11 -25.91 -152.00
 execute if score *map main matches 3 run tp @a[team=hider] -150.11 -25.91 -152.00
 

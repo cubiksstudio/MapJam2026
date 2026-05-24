@@ -29,6 +29,7 @@ scoreboard objectives add gameId dummy "Game ID"
 scoreboard objectives add vote dummy "Vote"
 scoreboard objectives add dead deathCount "Dead check"
 scoreboard objectives add stamina dummy "Stamina"
+scoreboard objectives add staminaOld dummy "Stamina Old"
 scoreboard objectives add hp health "hitCheck"
 scoreboard objectives add lhp dummy "hitCheckLast"
 scoreboard objectives add buffed dummy "hitCheckLast"
@@ -39,17 +40,19 @@ scoreboard objectives add cd1 dummy "Trap1cooldown"
 scoreboard objectives add cd1s dummy "Trap1cooldownShow"
 scoreboard objectives add cd2 dummy "Trap2cooldown"
 scoreboard objectives add cd2s dummy "Trap2cooldownShow"
+scoreboard objectives add cd3 dummy "Trap3cooldown"
+scoreboard objectives add cd3s dummy "Trap3cooldownShow"
 scoreboard objectives add weight_total dummy "Weight Total"
 scoreboard objectives add weight_calc dummy "Weight Calc"
 
 
-scoreboard players set *gameState main 0
-scoreboard players set *main gameId 0
-scoreboard players set *gameTime main 900
+execute unless score *gameState main matches 0.. run scoreboard players set *gameState main 0
+execute unless score *gameState main matches 0.. run scoreboard players set *main gameId 0
+execute unless score *gameState main matches 0.. run scoreboard players set *gameTime main 900
 scoreboard players set *trash main 0
-scoreboard players set *trashMax main 60
+execute unless score *gameState main matches 0.. run scoreboard players set *trashMax main 60
 scoreboard players set *titleUpdate main 1
-scoreboard players set *camMove main 1
+scoreboard players set *canMove main 1
 scoreboard players set *60 main 60
 scoreboard players set *20 main 20
 scoreboard players set *10 main 10

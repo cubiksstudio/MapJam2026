@@ -2,7 +2,6 @@ scoreboard players set *gameState main 1
 scoreboard players add *main gameId 1
 scoreboard players operation @a gameId = *main gameId
 scoreboard players set *trash main 0
-scoreboard players set *trashMax main 60
 scoreboard players set *exitGateopenBlock main 0
 scoreboard players set map1 vote 69
 scoreboard players set map2 vote 0
