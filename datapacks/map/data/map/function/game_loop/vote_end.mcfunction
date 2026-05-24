@@ -24,6 +24,6 @@ title @a[team=hunter] subtitle {color:red,text:"Hunt all collectors and don't le
 title @a[team=hunter] title [{text:"You are ",color:white},{text:"Entity",color:dark_red,bold:true}]
 title @a[team=hider] subtitle {color:aqua,text:"Collect all trash and escape via gate"}
 title @a[team=hider] title [{text:"You are ",color:white},{text:"Collector",color:aqua,bold:true}]
-scoreboard players set *camMove main 1
+scoreboard players set *camMove main 0
 attribute @s minecraft:movement_speed base set 0
-schedule function map:util/gameplay_flashbank 3s replace
+schedule function map:util/gameplay_flashbank 6s replace

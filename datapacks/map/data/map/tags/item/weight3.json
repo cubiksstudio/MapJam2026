@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "minecraft:dried_ghast"
+    "minecraft:sniffer_egg",
+    "minecraft:carrot"
   ]
 }

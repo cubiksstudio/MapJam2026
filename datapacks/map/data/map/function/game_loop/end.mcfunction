@@ -12,5 +12,6 @@ execute if score *gameEnd main matches 5 run tellraw @a [{color:dark_purple,bold
 
 
 execute at @e[type=minecraft:interaction,tag=dispenser] run function map:dispansers/remove_dispenser
+clear @a
 
 scoreboard players set *gameEnd main 0

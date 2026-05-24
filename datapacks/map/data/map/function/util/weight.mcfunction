@@ -3,43 +3,39 @@ scoreboard players set @s weight_total 0
 
 
 execute store result score @s weight_calc run clear @s #map:weight1 0
-scoreboard players operation @s weight_calc *= #2 weight_calc
+scoreboard players operation @s weight_calc *= *2 weight_calc
 scoreboard players operation @s weight_total += @s weight_calc
 
 
 execute store result score @s weight_calc run clear @s #map:weight2 0
-scoreboard players operation @s weight_calc *= #6 weight_calc
+scoreboard players operation @s weight_calc *= *6 weight_calc
 scoreboard players operation @s weight_total += @s weight_calc
 
 
 execute store result score @s weight_calc run clear @s #map:weight3 0
-scoreboard players operation @s weight_calc *= #12 weight_calc
+scoreboard players operation @s weight_calc *= *12 weight_calc
 scoreboard players operation @s weight_total += @s weight_calc
 
 execute store result score @s weight_calc run clear @s #map:weight4 0
-scoreboard players operation @s weight_calc *= #23 weight_calc
+scoreboard players operation @s weight_calc *= *23 weight_calc
 scoreboard players operation @s weight_total += @s weight_calc
 
 
 execute store result score @s weight_calc run clear @s #map:weight5 0
-scoreboard players operation @s weight_calc *= #50 weight_calc
+scoreboard players operation @s weight_calc *= *50 weight_calc
 scoreboard players operation @s weight_total += @s weight_calc
 
 
-execute if entity @s[scores={weight_total=..499}] run effect clear @s minecraft:slowness
-execute if entity @s[scores={weight_total=..499}] run effect clear @s minecraft:mining_fatigue
-execute if entity @s[scores={weight_total=..499}] run effect clear @s minecraft:jump_boost
-
-
-execute if entity @s[scores={weight_total=50..65}] run effect give @s minecraft:slowness 1 0 true
-
-
-execute if entity @s[scores={weight_total=65..80}] run effect give @s minecraft:slowness 1 1 true
-execute if entity @s[scores={weight_total=65..80}] run effect give @s minecraft:mining_fatigue 1 0 true
-
-
-execute if entity @s[scores={weight_total=80..}] run effect give @s minecraft:slowness 1 2 true
-execute if entity @s[scores={weight_total=80..}] run effect give @s minecraft:mining_fatigue 1 1 true
+execute if entity @s[scores={weight_total=10..19}] run attribute @s minecraft:movement_speed base set 0.095
+execute if entity @s[scores={weight_total=20..29}] run attribute @s minecraft:movement_speed base set 0.09
+execute if entity @s[scores={weight_total=30..39}] run attribute @s minecraft:movement_speed base set 0.082
+execute if entity @s[scores={weight_total=40..49}] run attribute @s minecraft:movement_speed base set 0.075
+execute if entity @s[scores={weight_total=50..59}] run attribute @s minecraft:movement_speed base set 0.065
+execute if entity @s[scores={weight_total=60..69}] run attribute @s minecraft:movement_speed base set 0.059
+execute if entity @s[scores={weight_total=70..79}] run attribute @s minecraft:movement_speed base set 0.046
+execute if entity @s[scores={weight_total=80..89}] run attribute @s minecraft:movement_speed base set 0.038
+execute if entity @s[scores={weight_total=90..99}] run attribute @s minecraft:movement_speed base set 0.031
+execute if entity @s[scores={weight_total=100..}] run attribute @s minecraft:movement_speed base set 0
 
 
 # Ячейка 1 (0–19)

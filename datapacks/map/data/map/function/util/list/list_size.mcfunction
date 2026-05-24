@@ -1,0 +1,1 @@
+$return run data get storage minecraft:itempos map$(map).count
