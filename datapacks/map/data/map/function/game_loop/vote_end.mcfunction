@@ -14,3 +14,16 @@ execute if score *map main matches 3 run tp @a[team=hunter] -11.5 -34.0 -79.5 13
 execute if score *map main matches 1 run tp @a[team=hider] -150.11 -25.91 -152.00
 execute if score *map main matches 2 run tp @a[team=hider] -150.11 -25.91 -152.00
 execute if score *map main matches 3 run tp @a[team=hider] -150.11 -25.91 -152.00
+
+execute store result storage items map int 1 run scoreboard players get *map main
+function map:game_loop/map_prepare with storage items
+
+item replace entity @a armor.head with minecraft:light_gray_stained_glass_pane[tooltip_display={hide_tooltip:true},enchantment_glint_override=false,enchantments={binding_curse:69},equippable={camera_overlay:"block/black_concrete",slot:head}]
+scoreboard players set *titleUpdate main 0
+title @a[team=hunter] subtitle {color:red,text:"Hunt all collectors and don't let them escape"}
+title @a[team=hunter] title [{text:"You are ",color:white},{text:"Entity",color:dark_red,bold:true}]
+title @a[team=hider] subtitle {color:aqua,text:"Collect all trash and escape via gate"}
+title @a[team=hider] title [{text:"You are ",color:white},{text:"Collector",color:aqua,bold:true}]
+scoreboard players set *camMove main 1
+attribute @s minecraft:movement_speed base set 0
+schedule function map:util/gameplay_flashbank 3s replace
