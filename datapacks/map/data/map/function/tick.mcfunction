@@ -3,9 +3,9 @@
 # Команды и геймоды
 #---------
 
-execute positioned 0 0 0 as @a[distance=..10] run kill
+execute as @a[x=-10,y=-1000,z=-10,dx=40,dy=10000,dz=40] run tp @s 69 -34 -12 -180 0
 title @a times 0s 99s 0s
-spawnpoint @a 69 -34 -12 -180 0
+execute as @a at @s run spawnpoint @s ~ ~ ~
 team join lobby @a[team=]
 execute as @a[tag=!prepared] run function map:util/player_prepare
 
@@ -13,7 +13,7 @@ execute as @a unless score @s gameId = *main gameId run team join dead @s
 execute as @a[team=!lobby] if score *gameState main matches 0..1 run team join lobby @s
 execute as @a[team=lobby] if score *gameState main matches 2 run team join dead @s
 
-         #gamemode adventure @a[team=!dead]
+gamemode adventure @a[team=!dead]
 gamemode spectator @a[team=dead]
 
 
